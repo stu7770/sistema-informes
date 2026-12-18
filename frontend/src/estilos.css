@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/* Colores y letras del proyecto. Tailwind crea las clases: bg-morado, text-suave, font-titulo... */
+@theme {
+  --color-morado: #281250;
+  --color-violeta: #6231c4;
+  --color-violeta-oscuro: #4d22a3;
+  --color-fibra: #ffc62e;
+  --color-fibra-clara: #fff4d1;
+  --color-linea: #dcd6e6;
+  --color-borde: #8d82a3;
+  --color-suave: #5f5573;
+  --color-lila: #ece6f8;
+  --color-verde: #17663f;
+  --color-rojo: #b3201c;
+  --font-sans: "Fira Sans", "Segoe UI", Arial, sans-serif;
+  --font-titulo: Anton, Impact, "Arial Narrow", sans-serif;
+}
+
+@font-face { font-family: Anton; src: url(/fuentes/anton.woff) format("woff"); font-display: swap; }
+@font-face { font-family: "Fira Sans"; font-weight: 400; src: url(/fuentes/firasans-regular.woff) format("woff"); font-display: swap; }
+@font-face { font-family: "Fira Sans"; font-weight: 500; src: url(/fuentes/firasans-medium.woff) format("woff"); font-display: swap; }
+@font-face { font-family: "Fira Sans"; font-weight: 600; src: url(/fuentes/firasans-semibold.woff) format("woff"); font-display: swap; }
+
+@layer base {
+  body { @apply bg-white text-[17px] leading-normal text-morado tabular-nums; }
+  h1 { @apply font-titulo text-[clamp(34px,5vw,48px)] leading-[1.1] text-balance outline-none; }
+  h2 { @apply text-[22px] leading-tight font-semibold; }
+  button { @apply cursor-pointer; }
+  a { @apply font-medium text-violeta underline underline-offset-3; }
+  :focus-visible { outline: 3px solid var(--color-violeta); outline-offset: 2px; }
+  h1:focus-visible { outline: none; } /* recibe el foco al cambiar de pantalla */
+  dialog { @apply m-auto text-morado; }
+  dialog::backdrop { background: #281250b3; }
+}
+
+/* Piezas que se repiten en varias pantallas */
+@layer components {
+  .campo { @apply h-12 w-full rounded-md border-[1.5px] border-borde bg-white px-3 placeholder:text-[#746a87] disabled:border-linea disabled:bg-[#f3f0f8] disabled:text-suave aria-invalid:border-2 aria-invalid:border-rojo; }
+  .etiqueta { @apply mb-1 block text-[15px] font-medium; }
+  .boton { @apply inline-flex min-h-[50px] items-center justify-center rounded-md bg-violeta px-5 py-2.5 font-semibold text-white no-underline hover:bg-violeta-oscuro disabled:cursor-not-allowed disabled:bg-[#d9d3e3] disabled:text-suave; }
+  .boton-claro { @apply inline-flex min-h-[50px] items-center justify-center rounded-md border-[1.5px] border-violeta bg-white px-5 py-2.5 font-semibold text-violeta hover:bg-[#f3edff] disabled:cursor-not-allowed disabled:border-linea disabled:text-suave; }
+  .enlace { @apply py-2.5 font-medium text-violeta underline underline-offset-3; }
+  .pagina { @apply mx-auto max-w-[1228px] px-4 pt-7 pb-32 min-[861px]:px-6 min-[861px]:pt-10 min-[861px]:pb-18; }
+  .cifra { @apply font-titulo text-[clamp(44px,6vw,64px)] leading-[1.1] wrap-anywhere; }
+
+  /* La tirilla de pago, con su borde inferior en zigzag */
+  .tirilla {
+    @apply self-start bg-fibra p-6 pb-[38px] text-morado;
+    --d: 14px;
+    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / var(--d) calc(var(--d) / 2) repeat-x,
+      linear-gradient(#000 0 0) 0 0 / 100% calc(100% - var(--d) / 2 + .5px) no-repeat;
+  }
+  .tirilla .boton { @apply mt-4 w-full bg-morado hover:bg-[#40207a] disabled:bg-morado/15 disabled:text-morado; }
+
+  .detalle { @apply w-full border-collapse; }
+  .detalle :is(th, td) { @apply border-b border-linea px-1.5 py-2.5 text-right text-[15px] whitespace-nowrap sm:px-3 sm:text-[17px]; }
+  .detalle th { @apply font-medium sm:text-[15px]; }
+  .detalle :is(th, td):first-child { @apply text-left whitespace-normal; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
